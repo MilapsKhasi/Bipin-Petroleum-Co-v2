@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase License</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../CSS/purchase-license.css">
+    <!-- Razorpay CDN -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+    <div class="purchase-container">
+        <div class="purchase-card">
+            <div class="purchase-back">
+                <a href="registration.html">← Back</a>
+            </div>
+
+            <div class="purchase-header">
+                <h1>💳 Purchase License</h1>
+                <p>Choose a plan that suits your business needs</p>
+            </div>
+
+            <!-- ====== PLANS ====== -->
+            <div class="plan-section">
+                <h2 class="section-title">📋 Standard Plans</h2>
+                <div class="plan-grid">
+                    <div class="plan-card" data-plan="monthly">
+                        <div class="plan-name">Monthly</div>
+                        <div class="plan-price">₹499</div>
+                        <div class="plan-period">/ month</div>
+                        <div class="plan-features">
+                            <span>✓ Full Access</span>
+                            <span>✓ All Features</span>
+                            <span>✓ Email Support</span>
+                        </div>
+                        <button class="btn-select-plan" data-plan="monthly">Select Plan</button>
+                    </div>
+
+                    <div class="plan-card" data-plan="yearly">
+                        <div class="plan-badge">Best Value</div>
+                        <div class="plan-name">Yearly</div>
+                        <div class="plan-price">₹4,999</div>
+                        <div class="plan-period">/ year</div>
+                        <div class="plan-features">
+                            <span>✓ Full Access</span>
+                            <span>✓ All Features</span>
+                            <span>✓ Priority Support</span>
+                            <span>✓ 1 Month Free</span>
+                        </div>
+                        <button class="btn-select-plan" data-plan="yearly">Select Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plan-section">
+                <h2 class="section-title">♾️ Lifetime Plans</h2>
+                <div class="plan-grid">
+                    <div class="plan-card" data-plan="lifetime-single">
+                        <div class="plan-name">Lifetime Single</div>
+                        <div class="plan-price">₹12,499</div>
+                        <div class="plan-period">one-time</div>
+                        <div class="plan-features">
+                            <span>✓ Lifetime Access</span>
+                            <span>✓ 1 User</span>
+                            <span>✓ Lifetime Updates</span>
+                        </div>
+                        <button class="btn-select-plan" data-plan="lifetime-single">Select Plan</button>
+                    </div>
+
+                    <div class="plan-card" data-plan="lifetime-multi">
+                        <div class="plan-badge">Best for Teams</div>
+                        <div class="plan-name">Lifetime Multi</div>
+                        <div class="plan-price">₹24,499</div>
+                        <div class="plan-period">one-time</div>
+                        <div class="plan-features">
+                            <span>✓ Lifetime Access</span>
+                            <span>✓ 2-5 Users</span>
+                            <span>✓ 24/7 Priority Support</span>
+                        </div>
+                        <button class="btn-select-plan" data-plan="lifetime-multi">Select Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plan-section">
+                <h2 class="section-title">☁️ Cloud Plans</h2>
+                <div class="plan-grid">
+                    <div class="plan-card" data-plan="cloud-single">
+                        <div class="plan-name">Cloud Single</div>
+                        <div class="plan-price">₹14,499</div>
+                        <div class="plan-period">/ year</div>
+                        <div class="plan-features">
+                            <span>✓ Cloud Access</span>
+                            <span>✓ 1 User</span>
+                            <span>✓ Auto-backup</span>
+                        </div>
+                        <button class="btn-select-plan" data-plan="cloud-single">Select Plan</button>
+                    </div>
+
+                    <div class="plan-card" data-plan="cloud-multi">
+                        <div class="plan-badge">Best for Business</div>
+                        <div class="plan-name">Cloud Multi</div>
+                        <div class="plan-price">₹29,999</div>
+                        <div class="plan-period">/ year</div>
+                        <div class="plan-features">
+                            <span>✓ Cloud Access</span>
+                            <span>✓ 2-5 Users</span>
+                            <span>✓ 24/7 Support</span>
+                        </div>
+                        <button class="btn-select-plan" data-plan="cloud-multi">Select Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== ACCOUNT SETUP ====== -->
+            <div id="accountSection" class="account-section hidden">
+                <div class="account-header">
+                    <h3>📝 Create Account</h3>
+                    <p>Fill in your details to proceed with payment</p>
+                </div>
+
+                <form id="accountForm" class="account-form">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="accFullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="accEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="accPhone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" id="accCompany" placeholder="Your company name">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Password *</label>
+                            <input type="password" id="accPassword" placeholder="Min 6 characters" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password *</label>
+                            <input type="password" id="accConfirmPassword" placeholder="Confirm password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-create-account" id="createAccountBtn">Create Account & Proceed →</button>
+                </form>
+
+                <div class="login-divider">
+                    <span>OR</span>
+                </div>
+
+                <!-- Existing User Login -->
+                <div class="existing-login">
+                    <p>Already have an account? <a href="#" id="showLoginFormBtn">Sign In</a></p>
+                    <div id="existingLoginForm" class="hidden">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="loginEmailExisting" placeholder="you@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="loginPasswordExisting" placeholder="Password">
+                            </div>
+                        </div>
+                        <button class="btn-login-existing" id="loginExistingBtn">Login →</button>
+                        <div id="loginExistingError" class="error-message hidden"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== PAYMENT / RAZORPAY ====== -->
+            <div id="paymentSection" class="payment-section hidden">
+                <div class="payment-header">
+                    <h3>💳 Complete Payment</h3>
+                    <p id="selectedPlanDisplay">Selected: <span>None</span></p>
+                    <p id="userEmailDisplay">User: <span id="userEmailSpan">-</span></p>
+                </div>
+
+                <button class="btn-pay" id="payWithRazorpayBtn">
+                    <span id="payBtnText">🔒 Pay with Razorpay</span>
+                    <span id="payBtnSpinner" class="hidden">Processing...</span>
+                </button>
+
+                <div id="paymentMessage" class="payment-message hidden"></div>
+            </div>
+
+            <!-- ====== LICENSE ACTIVATED POPUP ====== -->
+            <div id="licensePopup" class="license-popup hidden">
+                <div class="popup-overlay"></div>
+                <div class="popup-content">
+                    <div class="popup-icon">🎉</div>
+                    <h2>License Activated!</h2>
+                    <p>Your license has been successfully activated.</p>
+                    <div class="license-details">
+                        <div class="license-row">
+                            <span>License ID:</span>
+                            <strong id="popupLicenseId">-</strong>
+                        </div>
+                        <div class="license-row">
+                            <span>Plan:</span>
+                            <strong id="popupPlanName">-</strong>
+                        </div>
+                        <div class="license-row">
+                            <span>User:</span>
+                            <strong id="popupUserName">-</strong>
+                        </div>
+                    </div>
+                    <button class="btn-continue" id="continueToDashboardBtn">Continue to Dashboard →</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module" src="../JavaScript/purchase-license.js"></script>
+</body>
+</html>

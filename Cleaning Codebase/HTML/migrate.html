@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Migrate LocalStorage → IndexedDB</title>
+    <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.4/dist/dexie.min.js"></script>
+    <script src="/JavaScript/db.js"></script>
+</head>
+<body>
+    <h1>🔄 Migration in Progress...</h1>
+    <div id="log"></div>
+
+    <script>
+        async function migrateData() {
+            const log = document.getElementById('log');
+
+            function logMsg(msg) {
+                log.innerHTML += `<p>${msg}</p>`;
+                console.log(msg);
+            }
+
+            const tables = ['parties', 'products', 'invoices', 'purchases', 'transactions', 'settings'];
+            let totalMigrated = 0;
+
+            for (const table of tables) {
+                const data = JSON.parse(localStorage.getItem(table) || '[]');
+                if (data.length > 0) {
+                    for (const item of data) {
+                        // Remove auto-increment id if exists (Dexie will assign new id)
+                        delete item.id;
+                        await db[table].add(item);
+                    }
+                    totalMigrated += data.length;
+                    logMsg(`✅ ${table}: ${data.length} records migrated`);
+                } else {
+                    logMsg(`ℹ️ ${table}: No data to migrate`);
+                }
+            }
+
+            logMsg(`<strong>🎉 Migration Complete! Total: ${totalMigrated} records migrated.</strong>`);
+            logMsg(`<p>You can now close this page and use the app with IndexedDB.</p>`);
+        }
+
+        // Run migration on page load
+        migrateData();
+    </script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+/* purchase-license.css - Purchase License Screen */
+
+:root {
+    --primary-color: #2563EB;
+    --primary-hover: #1D4ED8;
+    --success-color: #10B981;
+    --bg-industrial: #F8FAFC;
+    --surface-card: #FFFFFF;
+    --text-dark: #0F172A;
+    --text-muted: #64748B;
+    --border-subtle: #E2E8F0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-industrial);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.purchase-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-y: auto;
+    max-height: 100vh;
+    padding: 20px 10px;
+}
+
+/* Scrollbar Styles */
+.purchase-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.purchase-container::-webkit-scrollbar-track {
+    background: var(--bg-industrial);
+    border-radius: 4px;
+}
+
+.purchase-container::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 4px;
+}
+
+.purchase-container::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+.purchase-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.purchase-back {
+    margin-bottom: 20px;
+}
+
+.purchase-back a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.purchase-back a:hover {
+    text-decoration: underline;
+}
+
+.purchase-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.purchase-header h1 {
+    font-size: 28px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.purchase-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* ===== PLAN SECTIONS ===== */
+.plan-section {
+    margin-bottom: 32px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--border-subtle);
+    padding-bottom: 8px;
+}
+
+.plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* PLAN CARD - FIXED HEIGHT & BUTTON POSITION */
+.plan-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 24px 20px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+}
+
+.plan-card.selected {
+    border-color: var(--primary-color);
+    background: #f0f7ff;
+}
+
+.plan-badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: var(--success-color);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.plan-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.plan-price {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.plan-period {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+/* FEATURES - FLEX GROW TO PUSH BUTTON DOWN */
+.plan-features {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.plan-features span {
+    font-size: 12px;
+    color: var(--text-dark);
+}
+
+/* BUTTON - ALWAYS AT BOTTOM */
+.btn-select-plan {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: auto;
+}
+
+.btn-select-plan:hover {
+    background: var(--primary-hover);
+}
+
+.btn-select-plan.selected {
+    background: var(--success-color);
+}
+
+/* ===== PAYMENT SECTION ===== */
+.payment-section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border-subtle);
+}
+
+.payment-header {
+    margin-bottom: 20px;
+}
+
+.payment-header h3 {
+    font-size: 18px;
+    color: var(--text-dark);
+}
+
+.payment-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.payment-header p span {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 500px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.form-group input {
+    padding: 10px 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* ===== PAYMENT METHODS ===== */
+.payment-methods {
+    margin: 8px 0;
+}
+
+.payment-methods label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dark);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.method-options {
+    display: flex;
+    gap: 12px;
+}
+
+.method-option {
+    padding: 8px 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.method-option:hover {
+    border-color: var(--primary-color);
+}
+
+.method-option.selected {
+    border-color: var(--primary-color);
+    background: #f0f7ff;
+}
+
+.payment-details {
+    background: var(--bg-industrial);
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.payment-details .note {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== PAY BUTTON ===== */
+.btn-pay {
+    background: var(--success-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn-pay:hover {
+    background: #0e9f6e;
+}
+
+.btn-pay:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ===== MESSAGES ===== */
+.payment-message {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.payment-message.success {
+    background: #e0f2e9;
+    color: #1b5e20;
+    border: 1px solid #a5d6a7;
+}
+
+.payment-message.error {
+    background: #ffe6e6;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .plan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .purchase-card {
+        padding: 16px;
+    }
+
+    .method-options {
+        flex-wrap: wrap;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .plan-card {
+        min-height: auto;
+    }
+}
+
+/* Add these to your existing purchase-license.css */
+
+/* ===== ACCOUNT SECTION ===== */
+.account-section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border-subtle);
+}
+
+.account-header {
+    margin-bottom: 20px;
+}
+
+.account-header h3 {
+    font-size: 18px;
+    color: var(--text-dark);
+}
+
+.account-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 500px;
+}
+
+.btn-create-account {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn-create-account:hover {
+    background: var(--primary-hover);
+}
+
+.login-divider {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+}
+
+.login-divider span {
+    background: var(--surface-card);
+    padding: 0 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.login-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border-subtle);
+    z-index: 0;
+}
+
+.existing-login {
+    text-align: center;
+}
+
+.existing-login p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.existing-login p a {
+    color: var(--primary-color);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.existing-login p a:hover {
+    text-decoration: underline;
+}
+
+.btn-login-existing {
+    background: var(--success-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-login-existing:hover {
+    background: #0e9f6e;
+}
+
+/* ===== LICENSE POPUP ===== */
+.license-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.license-popup.hidden {
+    display: none;
+}
+
+.popup-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(4px);
+    background: rgba(0,0,0,0.5);
+}
+
+.popup-content {
+    background: var(--surface-card);
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    z-index: 1001;
+}
+
+.popup-icon {
+    font-size: 64px;
+    margin-bottom: 12px;
+}
+
+.popup-content h2 {
+    font-size: 24px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.popup-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.license-details {
+    background: var(--bg-industrial);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.license-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13px;
+}
+
+.license-row span {
+    color: var(--text-muted);
+}
+
+.license-row strong {
+    color: var(--text-dark);
+}
+
+.btn-continue {
+    background: var(--success-color);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-continue:hover {
+    background: #0e9f6e;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .popup-content {
+        padding: 24px;
+    }
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Verification</title>
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        .app-window {
+            max-width: 480px;
+            margin: 40px auto;
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .workspace {
+            padding: 24px 20px;
+        }
+
+        .title-bar {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--primary-color-hover);
+        }
+
+        .title {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            display: block;
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .card {
+            width: 100%;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-left: 3px solid var(--primary-color);
+            padding-left: 10px;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 8px 10px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .field input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: #fffef7;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 7px 18px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-color-hover);
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 11px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            padding: 7px 16px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-muted);
+            margin-bottom: -1px;
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .status-bar {
+            background: var(--bg-industrial);
+            border-top: 1px solid var(--border-subtle);
+            padding: 6px 20px;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .msg {
+            margin-top: 12px;
+            padding: 8px;
+            font-size: 11px;
+            border-left: 3px solid;
+        }
+
+        .msg.error {
+            background: #ffe6e6;
+            border-left-color: #c62828;
+            color: #b71c1c;
+        }
+
+        .msg.success {
+            background: #e0f2e9;
+            border-left-color: var(--accent-oil-green);
+            color: #1b5e20;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-window">
+        <div class="title-bar">
+            <span class="title">Bipin Petroleum Co.</span>
+            <span class="subtitle">Enterprise Accounting Workspace</span>
+        </div>
+
+        <div class="workspace">
+            <!-- License Panel -->
+            <div id="licensePanel" class="card">
+                <div class="card-title">License Verification</div>
+                <div class="field">
+                    <label>License ID</label>
+                    <input type="text" id="licenseInput" placeholder="LIC-XXXX-XXXX-XXXX">
+                </div>
+                <div class="actions">
+                    <button id="verifyBtn" class="btn">Verify</button>
+                    <button id="createNewAccount" class="btn-link">Create New Account</button>
+                </div>
+                <div id="licenseMsg" class="msg hidden"></div>
+            </div>
+
+            <!-- Auth Panel (hidden first) -->
+            <div id="authPanel" class="card hidden">
+                <div class="card-title">Authentication</div>
+                <div class="tabs">
+                    <button id="signinTab" class="tab active">Sign In</button>
+                    <button id="signupTab" class="tab">Sign Up</button>
+                </div>
+                <form id="authForm">
+                    <div id="nameRow" class="field hidden">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName">
+                    </div>
+                    <div class="field">
+                        <label>Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="field">
+                        <label>Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" id="submitBtn" class="btn">Sign In</button>
+                    </div>
+                    <div id="authMsg" class="msg hidden"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span>Ready</span>
+        </div>
+    </div>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="/JavaScript/supabase.js"></script>
+
+    <!-- Main Script -->
+    <script>
+        // ===== SUPABASE INIT =====
+        // ✅ Naya Supabase URL aur Anon Key
+        const supabaseUrl = 'https://mmfjbjnmswmjqchoyjrd.supabase.co';
+        const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tZmpiam5tc3dtanFjaG95anJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3NDE2NjksImV4cCI6MjA5NzMxNzY2OX0.-nUglOhePCFsb7n4UFmC4n6_WX3dpIa0EtNIv6UklzI';
+
+        // ✅ window.supabaseClient banaye (global)
+        if (!window.supabaseClient) {
+            window.supabaseClient = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+            console.log('✅ Supabase initialized with new project');
+        }
+
+        console.log('Supabase ready:', window.supabaseClient);
+    </script>
+</body>
+
+</html>

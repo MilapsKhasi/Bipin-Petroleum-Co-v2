@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up</title>
+
+    <!-- ✅ Dexie.js -->
+    <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.4/dist/dexie.min.js"></script>
+    <script src="/JavaScript/db.js"></script>
+    <script src="/JavaScript/dataManager.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            width: 380px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #0b2b4a;
+            margin-bottom: 6px;
+        }
+
+        .sub {
+            color: #666;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1a4b7a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0f3b5e;
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 14px;
+            color: #1a4b7a;
+            cursor: pointer;
+        }
+
+        .toggle-text:hover {
+            text-decoration: underline;
+        }
+
+        .msg {
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .msg.error {
+            display: block;
+            background: #ffe6e6;
+            color: #b30000;
+            border-left: 4px solid #b30000;
+        }
+
+        .msg.success {
+            display: block;
+            background: #e6f7e6;
+            color: #006600;
+            border-left: 4px solid #006600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Bipin Petroleum</h1>
+        <p class="sub" id="formTitle">Login to your account</p>
+        <div id="message" class="msg"></div>
+        <input type="text" id="fullName" placeholder="Full Name" style="display:none;">
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="password" id="password" placeholder="Password">
+        <button id="submitBtn">Login →</button>
+        <div class="toggle-text" id="toggleText">Don't have an account? Sign Up</div>
+    </div>
+
+    <script>
+        // ============================================================
+        // ✅ INDEXEDDB LOGIN / SIGNUP (No Supabase)
+        // ============================================================
+
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const fullName = document.getElementById('fullName');
+        const submitBtn = document.getElementById('submitBtn');
+        const toggleText = document.getElementById('toggleText');
+        const formTitle = document.getElementById('formTitle');
+        const msgBox = document.getElementById('message');
+
+        let isLogin = true;
+
+        function showMsg(text, type) {
+            msgBox.textContent = text;
+            msgBox.className = 'msg ' + type;
+            msgBox.style.display = 'block';
+            setTimeout(() => { msgBox.style.display = 'none'; }, 4000);
+        }
+
+        toggleText.addEventListener('click', () => {
+            isLogin = !isLogin;
+            if (isLogin) {
+                formTitle.innerText = 'Login to your account';
+                submitBtn.innerText = 'Login →';
+                toggleText.innerText = "Don't have an account? Sign Up";
+                fullName.style.display = 'none';
+            } else {
+                formTitle.innerText = 'Create your account';
+                submitBtn.innerText = 'Sign Up →';
+                toggleText.innerText = 'Already have an account? Login';
+                fullName.style.display = 'block';
+            }
+            msgBox.style.display = 'none';
+        });
+
+        // ============================================================
+        // ✅ SIGNUP
+        // ============================================================
+        async function signUp(emailVal, passVal, nameVal) {
+            // Check if user already exists
+            const existing = await db.users.where('email').equals(emailVal).toArray();
+            if (existing.length > 0) {
+                throw new Error('Email already registered');
+            }
+
+            // Hash password (simple — use bcrypt in production)
+            const hashedPass = btoa(passVal); // Simple base64 (not secure for production)
+
+            const user = {
+                email: emailVal,
+                password: hashedPass,
+                full_name: nameVal,
+                license_id: 'TRIAL-' + Date.now(),
+                balance: 0,
+                status: 'active',
+                created_at: new Date()
+            };
+
+            const id = await db.users.add(user);
+            return { id, ...user };
+        }
+
+        // ============================================================
+        // ✅ LOGIN
+        // ============================================================
+        async function login(emailVal, passVal) {
+            const users = await db.users.where('email').equals(emailVal).toArray();
+            if (users.length === 0) {
+                throw new Error('Invalid email or password');
+            }
+
+            const user = users[0];
+            const hashedPass = btoa(passVal);
+
+            if (user.password !== hashedPass) {
+                throw new Error('Invalid email or password');
+            }
+
+            return user;
+        }
+
+        // ============================================================
+        // ✅ SUBMIT
+        // ============================================================
+        submitBtn.addEventListener('click', async () => {
+            const emailVal = email.value.trim();
+            const passVal = password.value.trim();
+            const nameVal = fullName.value.trim();
+
+            if (!emailVal || !passVal) {
+                showMsg('Please enter email and password', 'error');
+                return;
+            }
+
+            if (!isLogin && !nameVal) {
+                showMsg('Full name is required', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Processing...';
+
+            try {
+                if (isLogin) {
+                    // 🔐 LOGIN
+                    const user = await login(emailVal, passVal);
+                    localStorage.setItem('current_user', JSON.stringify(user));
+                    showMsg('✅ Login successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/HTML/dashboard.html';
+                    }, 1000);
+                } else {
+                    // 📝 SIGN UP
+                    const user = await signUp(emailVal, passVal, nameVal);
+                    showMsg('✅ Account created! Please login.', 'success');
+                    setTimeout(() => {
+                        isLogin = true;
+                        formTitle.innerText = 'Login to your account';
+                        submitBtn.innerText = 'Login →';
+                        toggleText.innerText = "Don't have an account? Sign Up";
+                        fullName.style.display = 'none';
+                        email.value = '';
+                        password.value = '';
+                        fullName.value = '';
+                        msgBox.style.display = 'none';
+                    }, 2000);
+                }
+            } catch (err) {
+                let msg = err.message;
+                if (msg.includes('already registered')) msg = '❌ Email already registered. Please login.';
+                showMsg(msg, 'error');
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerText = isLogin ? 'Login →' : 'Sign Up →';
+        });
+    </script>
+
+</body>
+
+</html>

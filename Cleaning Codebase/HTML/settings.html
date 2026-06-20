@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="/CSS/settings.css">
+
+    <!-- Dexie.js + Data Manager -->
+    <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.4/dist/dexie.min.js"></script>
+    <script src="/JavaScript/db.js"></script>
+    <script src="/JavaScript/dataManager.js"></script>
+</head>
+
+<body>
+    <div class="app">
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="logo">BIPIN PETROLEUM <span>SETTINGS</span></div>
+            <div class="user-area">
+                <span class="user-name" id="userName">ADMIN</span>
+                <button class="logout-btn" id="logoutBtn">EXIT</button>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Sidebar (Icons Only - Purana wala) -->
+            <div class="sidebar">
+                <a href="/HTML/dashboard.html" class="nav-icon">📊</a>
+                <a href="/HTML/companies.html" class="nav-icon">🏢</a>
+                <a href="/HTML/sales.html" class="nav-icon">📄</a>
+                <a href="/HTML/purchase.html" class="nav-icon">🛒</a>
+                <a href="/HTML/stock.html" class="nav-icon">📦</a>
+                <a href="/HTML/reports.html" class="nav-icon">📈</a>
+                <a href="/HTML/settings.html" class="nav-icon settings active">⚙️</a>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="settings-container">
+                    <!-- Company Profile Section -->
+                    <div class="settings-section">
+                        <h3>Company Profile</h3>
+                        <div class="settings-group">
+                            <div class="settings-field">
+                                <label>Company Name</label>
+                                <input type="text" id="companyName" placeholder="Bipin Petroleum Co.">
+                            </div>
+                            <div class="settings-field">
+                                <label>GSTIN</label>
+                                <input type="text" id="companyGST" placeholder="27AAABC1234A1Z">
+                            </div>
+                            <div class="settings-row">
+                                <div class="settings-field">
+                                    <label>Phone</label>
+                                    <input type="tel" id="companyPhone" placeholder="+91 98765 43210">
+                                </div>
+                                <div class="settings-field">
+                                    <label>Email</label>
+                                    <input type="email" id="companyEmail" placeholder="contact@bipinpetroleum.com">
+                                </div>
+                            </div>
+                            <div class="settings-field">
+                                <label>Address</label>
+                                <textarea id="companyAddress" rows="2"
+                                    placeholder="Mumbai, Maharashtra, India"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tax Settings -->
+                    <div class="settings-section">
+                        <h3>Tax Settings</h3>
+                        <div class="settings-group">
+                            <div class="settings-row">
+                                <div class="settings-field">
+                                    <label>Default GST Rate</label>
+                                    <select id="defaultGST">
+                                        <option value="0">0%</option>
+                                        <option value="5">5%</option>
+                                        <option value="12">12%</option>
+                                        <option value="18" selected>18%</option>
+                                        <option value="28">28%</option>
+                                    </select>
+                                </div>
+                                <div class="settings-field">
+                                    <label>CGST Rate</label>
+                                    <input type="text" id="cgstRate" value="9" readonly style="background: #f5f5f5;">
+                                </div>
+                                <div class="settings-field">
+                                    <label>SGST Rate</label>
+                                    <input type="text" id="sgstRate" value="9" readonly style="background: #f5f5f5;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Invoice Settings -->
+                    <div class="settings-section">
+                        <h3>Invoice Settings</h3>
+                        <div class="settings-group">
+                            <div class="settings-row">
+                                <div class="settings-field">
+                                    <label>Next Invoice No.</label>
+                                    <input type="text" id="nextInvoiceNo" placeholder="INV-001">
+                                </div>
+                                <div class="settings-field">
+                                    <label>Next PO No.</label>
+                                    <input type="text" id="nextPONo" placeholder="PO-001">
+                                </div>
+                            </div>
+                            <div class="settings-field">
+                                <label>Invoice Footer Message</label>
+                                <textarea id="invoiceFooter" rows="2"
+                                    placeholder="Thanks for your business!"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="settings-section">
+                        <h3>Data Management</h3>
+                        <div class="settings-group">
+                            <div class="settings-row">
+                                <button class="btn-secondary" id="backupDataBtn">📥 Backup Data</button>
+                                <button class="btn-secondary" id="restoreDataBtn">📤 Restore Data</button>
+                                <button class="btn-danger" id="clearDataBtn">🗑️ Clear All Data</button>
+                            </div>
+                            <p class="settings-note">Last backup: <span id="lastBackup">Never</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Bank Details -->
+                    <div class="settings-section">
+                        <h3>Bank Details (for Invoice Print)</h3>
+                        <div class="settings-group">
+                            <div class="settings-field">
+                                <label>Account Holder</label>
+                                <input type="text" id="bankAccountHolder" placeholder="Akash Singh">
+                            </div>
+                            <div class="settings-row">
+                                <div class="settings-field">
+                                    <label>Account Number</label>
+                                    <input type="text" id="bankAccountNo" placeholder="38028101723">
+                                </div>
+                                <div class="settings-field">
+                                    <label>Bank Name</label>
+                                    <input type="text" id="bankName" placeholder="SBI">
+                                </div>
+                            </div>
+                            <div class="settings-row">
+                                <div class="settings-field">
+                                    <label>Branch</label>
+                                    <input type="text" id="bankBranch" placeholder="Jaipur">
+                                </div>
+                                <div class="settings-field">
+                                    <label>IFSC Code</label>
+                                    <input type="text" id="bankIfsc" placeholder="SBIN0002836">
+                                </div>
+                            </div>
+                            <div class="settings-field">
+                                <label>UPI ID</label>
+                                <input type="text" id="bankUpi" placeholder="1281@paytm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save Button -->
+                    <div class="settings-actions">
+                        <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+                        <button class="btn-cancel" id="cancelSettingsBtn">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="statusbar">
+            <span>READY</span>
+            <span id="time"></span>
+        </div>
+    </div>
+
+    <script type="module">
+        const user = JSON.parse(localStorage.getItem('current_user'));
+        if (!user) {
+            window.location.href = '/index.html';
+        }
+
+        async function loadSettings() {
+            const settings = await db.settings.toArray();
+            if (settings && settings.length > 0) {
+                const s = settings[0];
+                document.getElementById('companyName').value = s.companyName || '';
+                document.getElementById('companyGST').value = s.gst || '';
+                document.getElementById('companyPhone').value = s.phone || '';
+                document.getElementById('companyEmail').value = s.email || '';
+                document.getElementById('companyAddress').value = s.address || '';
+                document.getElementById('defaultGST').value = s.defaultGST || 18;
+                document.getElementById('nextInvoiceNo').value = s.nextInvoiceNo || 'INV-001';
+                document.getElementById('nextPONo').value = s.nextPONo || 'PO-001';
+                document.getElementById('invoiceFooter').value = s.invoiceFooter || '';
+                document.getElementById('bankAccountHolder').value = s.bankAccountHolder || '';
+                document.getElementById('bankAccountNo').value = s.bankAccountNo || '';
+                document.getElementById('bankName').value = s.bankName || '';
+                document.getElementById('bankBranch').value = s.bankBranch || '';
+                document.getElementById('bankIfsc').value = s.bankIfsc || '';
+                document.getElementById('bankUpi').value = s.bankUpi || '';
+            }
+        }
+        loadSettings();
+    </script>
+
+    <script type="module" src="/JavaScript/settings.js"></script>
+</body>
+
+</html>

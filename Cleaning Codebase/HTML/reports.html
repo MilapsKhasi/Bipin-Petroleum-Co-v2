@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports</title>
+    <link rel="stylesheet" href="/CSS/reports.css">
+
+    <!-- Dexie.js + Data Manager -->
+    <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.4/dist/dexie.min.js"></script>
+    <script src="/JavaScript/db.js"></script>
+    <script src="/JavaScript/dataManager.js"></script>
+</head>
+
+<body>
+    <div class="app">
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="logo">BIPIN PETROLEUM <span>REPORTS</span></div>
+            <div class="user-area">
+                <span class="user-name" id="userName">ADMIN</span>
+                <button class="logout-btn" id="logoutBtn">EXIT</button>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Sidebar (Icons Only - Purana wala) -->
+            <div class="sidebar">
+                <a href="/HTML/dashboard.html" class="nav-icon">📊</a>
+                <a href="/HTML/companies.html" class="nav-icon">🏢</a>
+                <a href="/HTML/sales.html" class="nav-icon">📄</a>
+                <a href="/HTML/purchase.html" class="nav-icon">🛒</a>
+                <a href="/HTML/stock.html" class="nav-icon">📦</a>
+                <a href="/HTML/reports.html" class="nav-icon active">📈</a>
+                <a href="/HTML/settings.html" class="nav-icon">⚙️</a>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Page Title -->
+                <div class="page-header">
+                    <h2>Reports</h2>
+                </div>
+
+                <!-- Reports Grid -->
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">📊</div>
+                        <div class="report-info">
+                            <h3>Sales Summary</h3>
+                            <p>Monthly, quarterly & yearly sales reports</p>
+                            <button class="btn-report" data-report="sales">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">💰</div>
+                        <div class="report-info">
+                            <h3>GST Reports</h3>
+                            <p>GSTR-1, GSTR-3B & GST summary</p>
+                            <button class="btn-report" data-report="gst">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">📦</div>
+                        <div class="report-info">
+                            <h3>Stock Report</h3>
+                            <p>Current stock, stock movement & valuation</p>
+                            <button class="btn-report" data-report="stock">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">🏢</div>
+                        <div class="report-info">
+                            <h3>Company-wise Report</h3>
+                            <p>Sales & purchase by company</p>
+                            <button class="btn-report" data-report="company">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">📄</div>
+                        <div class="report-info">
+                            <h3>Invoice Report</h3>
+                            <p>Detailed invoice history</p>
+                            <button class="btn-report" data-report="invoice">Generate</button>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">📈</div>
+                        <div class="report-info">
+                            <h3>Profit & Loss</h3>
+                            <p>P&L statement</p>
+                            <button class="btn-report" data-report="pl">Generate</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Preview Section (Hidden by default) -->
+                <div id="reportPreview" class="report-preview hidden">
+                    <div class="preview-header">
+                        <h3 id="previewTitle">Report Preview</h3>
+                        <button class="btn-close-preview" id="closePreviewBtn">&times;</button>
+                    </div>
+                    <div id="previewContent" class="preview-content">
+                        <!-- Report data will be shown here -->
+                    </div>
+                    <div class="preview-footer">
+                        <button class="btn-primary" id="printReportBtn">Print Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="statusbar">
+            <span>READY</span>
+            <span id="time"></span>
+        </div>
+    </div>
+
+    <script type="module">
+        const user = JSON.parse(localStorage.getItem('current_user'));
+        if (!user) {
+            window.location.href = '/index.html';
+        }
+
+        async function loadReportsData() {
+            const invoices = await db.invoices.toArray();
+            const purchases = await db.purchases.toArray();
+            const products = await db.products.toArray();
+            const parties = await db.parties.toArray();
+
+            window._reportData = {
+                invoices: invoices || [],
+                purchases: purchases || [],
+                products: products || [],
+                parties: parties || []
+            };
+            console.log('✅ Reports data loaded:', window._reportData);
+        }
+        loadReportsData();
+    </script>
+
+    <script type="module" src="/JavaScript/reports.js"></script>
+</body>
+
+</html>

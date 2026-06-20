@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/CSS/dashboard.css">
+
+    <!-- Dexie.js + Data Manager -->
+    <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.4/dist/dexie.min.js"></script>
+    <script src="/JavaScript/db.js"></script>
+    <script src="/JavaScript/dataManager.js"></script>
+</head>
+
+<body>
+    <div class="app">
+        <div class="topbar">
+            <div class="logo">BIPIN PETROLEUM <span>DASHBOARD</span></div>
+            <div class="user-area">
+                <span class="user-name" id="userName">ADMIN</span>
+                <button class="logout-btn" id="logoutBtn">EXIT</button>
+            </div>
+        </div>
+
+        <div class="main-layout">
+            <div class="sidebar">
+                <a href="/HTML/dashboard.html" class="nav-icon active">📊</a>
+                <a href="/HTML/companies.html" class="nav-icon">🏢</a>
+                <a href="/HTML/sales.html" class="nav-icon">📄</a>
+                <a href="/HTML/purchase.html" class="nav-icon">🛒</a>
+                <a href="/HTML/stock.html" class="nav-icon">📦</a>
+                <a href="/HTML/reports.html" class="nav-icon">📈</a>
+                <a href="/HTML/settings.html" class="nav-icon">⚙️</a>
+            </div>
+
+            <div class="content">
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-value" id="currentBalance">₹0</div>
+                        <div class="stat-label">CURRENT BALANCE</div>
+                        <button class="btn-small" id="addBalanceBtn" style="margin-top: 8px;">+</button>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">₹0</div>
+                        <div class="stat-label">REVENUE</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">INVOICES</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">COMPANIES</div>
+                    </div>
+                </div>
+
+
+                <!-- Recent Invoices ke baad yeh add karo -->
+                <div class="recent-box" style="margin-top: 24px;">
+                    <div class="recent-header">
+                        <span>RECENT TRANSACTIONS</span>
+                        <a href="#" id="viewAllTransactionsBtn">VIEW ALL →</a>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="minimal-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Party Name</th>
+                                    <th>Type</th>
+                                    <th>Amount (₹)</th>
+                                    <th>Balance After (₹)</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody">
+                                <tr>
+                                    <td colspan="6" style="text-align:center; padding: 40px;">No transactions yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Modal -->
+        <div id="balanceModal" class="hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span>Add Balance</span>
+                    <button class="modal-close" id="closeModalBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Amount (₹)</label>
+                        <input type="number" id="balanceAmount" placeholder="Enter amount">
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-cancel" id="cancelModalBtn">Cancel</button>
+                        <button class="btn-save" id="saveBalanceBtn">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="statusbar">
+            <span>READY</span>
+            <span id="time"></span>
+        </div>
+    </div>
+
+    <script type="module">
+        // Check if user is logged in
+        const user = JSON.parse(localStorage.getItem('current_user'));
+        if (!user) {
+            window.location.href = '/index.html';
+        }
+
+        console.log('✅ User:', user.email);
+
+        async function loadDashboardData() {
+            // Load all data from IndexedDB
+            const parties = await db.parties.toArray();
+            const products = await db.products.toArray();
+            const invoices = await db.invoices.toArray();
+            const transactions = await db.transactions.toArray();
+
+            // Update stats
+            const totalCompaniesEl = document.querySelector('#totalCompanies');
+            if (totalCompaniesEl) totalCompaniesEl.textContent = parties?.length || 0;
+
+            const totalProductsEl = document.querySelector('#totalProducts');
+            if (totalProductsEl) totalProductsEl.textContent = products?.length || 0;
+
+            const totalInvoicesEl = document.querySelector('#totalInvoices');
+            if (totalInvoicesEl) totalInvoicesEl.textContent = invoices?.length || 0;
+
+            // Render transactions
+            const tbody = document.getElementById('transactionsTableBody');
+            if (tbody && transactions?.length) {
+                tbody.innerHTML = transactions.slice(0, 5).map(t => `
+                <tr>
+                    <td>${t.date || ''}</td>
+                    <td>${t.party || ''}</td>
+                    <td><span class="badge ${t.type === 'Received' ? 'green' : 'red'}">${t.type || ''}</span></td>
+                    <td>₹${t.amount || 0}</td>
+                    <td>₹${t.balanceAfter || 0}</td>
+                    <td><span class="badge green">${t.status || 'Completed'}</span></td>
+                </tr>
+            `).join('');
+            } else if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:40px;">No transactions yet</td></tr>';
+            }
+
+            // Update balance from localStorage (will migrate later)
+            const balanceSpan = document.getElementById('currentBalance');
+            let savedBalance = localStorage.getItem('opening_balance');
+            if (savedBalance && !isNaN(parseFloat(savedBalance))) {
+                balanceSpan.innerText = '₹' + parseFloat(savedBalance).toFixed(2);
+            }
+        }
+
+        loadDashboardData();
+    </script>
+    <script type="module" src="/JavaScript/dashboard.js"></script>
+</body>
+
+</html>
